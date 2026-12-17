@@ -341,6 +341,42 @@ function Loss() {
   )
 }
 
+function Pulse() {
+  return (
+    <>
+      <Header left="LocalPulse / net sentiment" right="391 on-topic comments" />
+      <Bars
+        y0={112}
+        gap={40}
+        max={60}
+        ticks={[0, 20, 40, 60]}
+        fmt={(v) => `+${v.toFixed(1)}`}
+        rows={[
+          { label: 'Shawarma Palace', value: 51.6, hi: true },
+          { label: 'Shawarma King', value: 29.3 },
+          { label: 'GoodLife Fitness', value: 17.0 },
+        ]}
+      />
+      <text x="24" y="268" fontSize="13" fill="#EDEDEA" fontWeight="600" style={T}>
+        Sentiment model on hand-labelled YouTube comments (macro-F1)
+      </text>
+      <Bars
+        y0={298}
+        gap={30}
+        ticks={[]}
+        fmt={(v) => v.toFixed(2)}
+        rows={[
+          { label: 'VADER', value: 0.63, hi: true },
+          { label: 'Yelp TF-IDF + LR', value: 0.58 },
+        ]}
+      />
+      <text x="24" y="384" fontSize="11.5" fill="#5F616B" style={T}>
+        The Yelp-trained model scored 0.80 on Yelp but did not transfer to short YouTube comments
+      </text>
+    </>
+  )
+}
+
 function Mlflow() {
   return (
     <>
@@ -471,7 +507,7 @@ function Schema() {
   )
 }
 
-const VISUALS = { rag: Rag, f1: F1, r2: R2, kpis: Kpis, pipeline: Pipeline, schema: Schema, agent: Agent, loss: Loss, mlflow: Mlflow, alerts: Alerts }
+const VISUALS = { rag: Rag, f1: F1, r2: R2, kpis: Kpis, pipeline: Pipeline, schema: Schema, agent: Agent, loss: Loss, mlflow: Mlflow, alerts: Alerts, pulse: Pulse }
 
 export default function ProjectVisual({ project, className = '' }) {
   const V = VISUALS[project.visual]

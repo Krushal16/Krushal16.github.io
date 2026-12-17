@@ -203,6 +203,11 @@ function ProjectIndex({ onOpenProject, repos }) {
                 {live?.pushedAt && <span className="block text-[12.5px] text-dim">Updated {timeAgo(live.pushedAt)}</span>}
               </p>
               <div className="relative z-10 flex items-center justify-end gap-1 md:col-span-3 lg:col-span-1">
+                {p.privateRepo ? (
+                  <span className="grid size-10 place-items-center rounded-full text-dim" title="Private course repository" aria-hidden="true">
+                    <Icon name="github" size={18} />
+                  </span>
+                ) : (
                 <a
                   href={codeUrl(p)}
                   target="_blank"
@@ -213,6 +218,7 @@ function ProjectIndex({ onOpenProject, repos }) {
                 >
                   <Icon name="github" size={18} />
                 </a>
+                )}
                 <span className="index-arrow grid size-10 place-items-center rounded-full text-ash" aria-hidden="true">
                   <Icon name="arrowUpRight" size={18} />
                 </span>

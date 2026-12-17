@@ -23,7 +23,7 @@ export const timeline = [
       'Completed course and capstone projects across LLMs and AI agents, NLP, neural networks and deep learning, machine learning, MLOps, cloud computing, databases and BI.',
       'Led the NLP work (sentiment and aspect-level analysis) on LocalPulse, a team social-listening dashboard for Ottawa businesses. Coursework also covered social media analytics, software tools and emerging technologies, and ethical practice in AI.',
     ],
-    projects: ['sentinel', 'jobshield', 'makemore', 'airbnb-mlflow', 'maplefreight', 'covid-rag', 'news-classifier', 'uber-lyft', 'retail-powerbi', 'airport-db'],
+    projects: ['sentinel', 'jobshield', 'localpulse', 'makemore', 'airbnb-mlflow', 'maplefreight', 'covid-rag', 'news-classifier', 'uber-lyft', 'retail-powerbi', 'airport-db'],
   },
   {
     id: 'exosoft',

@@ -172,9 +172,13 @@ function RoomProject({ project: p, live }) {
           </ul>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button href={codeUrl(p)} icon="github" external>
-              View code on GitHub
-            </Button>
+            {p.privateRepo ? (
+              <p className="text-[13.5px] text-dim">Code is in a private course repository, available on request.</p>
+            ) : (
+              <Button href={codeUrl(p)} icon="github" external>
+                View code on GitHub
+              </Button>
+            )}
             {p.demo && (
               <Button href={p.demo} variant="secondary" icon="play" external>
                 Open live demo

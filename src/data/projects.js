@@ -25,7 +25,7 @@ export const rooms = [
     title: 'NLP & deep learning',
     blurb: 'Turning text into decisions, and building language models from scratch to understand how they learn.',
     color: 'plum',
-    projects: ['jobshield', 'news-classifier', 'makemore'],
+    projects: ['jobshield', 'localpulse', 'news-classifier', 'makemore'],
   },
   {
     id: 'ml',
@@ -135,6 +135,36 @@ export const projects = [
     links: [],
     shots: [],
     visual: 'pipeline',
+  },
+  {
+    id: 'localpulse',
+    room: 'nlp',
+    title: 'LocalPulse',
+    subtitle: 'Social media reputation intelligence for local businesses',
+    date: 'September to December 2026',
+    team: 'Team of 4, Social Media Analytics course',
+    summary:
+      'Turns public online feedback into signals a business owner can act on. It collects YouTube comments and Google Places ratings for three Ottawa businesses, then measures sentiment, ranks customer issues, maps discussion topics and flags unusual activity in a Streamlit dashboard.',
+    highlights: [
+      '1,176 YouTube comments collected through the YouTube Data API, plus Google Places rating snapshots; an on-topic filter kept 391 comments about the businesses, and usernames are hashed at collection',
+      'VADER compared with a TF-IDF + Logistic Regression model trained on Yelp reviews, on 50 hand-labelled comments: the Yelp model fell from 0.80 macro-F1 on Yelp to 0.58 on YouTube, VADER reached 0.63, so VADER was used',
+      'Aspect-level sentiment (price, food, service, cleanliness, facilities) and engagement-weighted issue ranking: price makes up 77.6% of the complaint attention for the gym',
+      'Robust z-score anomaly detection found 6 comment spikes, each driven by a single video; a Louvain keyword network grouped the conversation into 7 topics',
+    ],
+    metrics: [
+      { value: '1,176', label: 'YouTube comments collected' },
+      { value: '0.63', label: 'macro-F1, VADER on hand-labelled comments' },
+      { value: '6', label: 'comment spikes found, each from one video' },
+    ],
+    myPart:
+      'The NLP and sentiment work: the VADER baseline and its validation on hand-labelled comments, the comparison with a Yelp-trained model, and aspect-level sentiment.',
+    keyMetric: '1,176 comments analysed',
+    stack: ['Python', 'NLTK', 'VADER', 'scikit-learn', 'NetworkX', 'Streamlit', 'YouTube Data API', 'Google Places API'],
+    repo: '',
+    privateRepo: true,
+    links: [],
+    shots: [],
+    visual: 'pulse',
   },
   {
     id: 'news-classifier',
@@ -365,7 +395,8 @@ export const repoUrl = (repo) => `${GH}/${repo}`
 export const codeUrl = (p) => p.codeUrl ?? repoUrl(p.repo)
 
 // Live GitHub details only apply to repositories owned by Krushal16.
-export const liveRepo = (p, repos) => (p.codeUrl?.startsWith(SENTINEL) ? undefined : repos.byName[p.repo.toLowerCase()])
+export const liveRepo = (p, repos) =>
+  p.privateRepo || !p.repo || p.codeUrl?.startsWith(SENTINEL) ? undefined : repos.byName[p.repo.toLowerCase()]
 
 const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
 export const countWord = (n) => WORDS[n] ?? String(n)

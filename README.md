@@ -62,7 +62,7 @@ All text lives in `src/data/`, so you rarely need to touch components:
 | File | Contents |
 | --- | --- |
 | `profile.js` | Name, links, email, location, availability, resume and photo paths, hero words |
-| `projects.js` | The four rooms (doors) and ten projects: summaries, metrics, highlights, your part, stack, links, repository images |
+| `projects.js` | The four rooms (doors) and eleven projects: summaries, metrics, highlights, your part, stack, links, repository images |
 | `experience.js` | The "back in time" timeline and the "road so far" strip |
 | `skills.js` | Skill groups, and which projects or experience each skill links to |
 
