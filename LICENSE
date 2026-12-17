@@ -1,0 +1,15 @@
+Copyright (c) 2026 Krushal Sardhara. All rights reserved.
+
+This repository holds the source code, text, images, project descriptions and
+design of Krushal Sardhara's personal portfolio (https://krushal16.github.io/).
+
+You may view the website and read this repository. No other rights are
+granted: you may not copy, modify, republish, distribute or use any part of
+this portfolio (including its design, text, images or code) as your own or in
+any other website without prior written permission from Krushal Sardhara.
+
+To ask for permission, email krushalsardhara1608@gmail.com.
+
+Third-party components keep their own licenses: the DM Sans font files in
+src/assets/fonts are licensed under the SIL Open Font License (see OFL.txt),
+and npm packages listed in package.json are licensed by their authors.

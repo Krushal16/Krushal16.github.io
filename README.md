@@ -99,3 +99,7 @@ To add a project, add an entry to `projects` in `projects.js` and list its `id` 
 ## Credits
 
 Typeface: [DM Sans](https://github.com/googlefonts/dm-fonts) by Colophon Foundry, SIL Open Font License 1.1 (`src/assets/fonts/OFL.txt`).
+
+## License
+
+© 2026 Krushal Sardhara. All rights reserved. You may view this site and read the code, but you may not copy, modify or republish any part of it (design, text, images or code) without written permission. See [LICENSE](LICENSE).

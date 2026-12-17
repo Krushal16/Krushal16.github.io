@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-line">
       <div className="container-x flex flex-col gap-6 py-10 text-[14px] text-ash md:flex-row md:items-center md:justify-between">
         <p>
-          © {new Date().getFullYear()} {profile.name}. {profile.location}.
+          © {new Date().getFullYear()} {profile.name}. All rights reserved.
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-fog">
