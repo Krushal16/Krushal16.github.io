@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { rooms, roomById, projectById, repoUrl } from '../data/projects.js'
+import { rooms, roomById, projectById, codeUrl, liveRepo } from '../data/projects.js'
 import { timeAgo } from '../hooks/useGithubRepos.js'
 import { useReducedMotion } from '../hooks/motion.js'
 import Icon from './Icon.jsx'
@@ -172,7 +172,7 @@ function RoomProject({ project: p, live }) {
           </ul>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button href={repoUrl(p.repo)} icon="github" external>
+            <Button href={codeUrl(p)} icon="github" external>
               View code on GitHub
             </Button>
             {p.demo && (
@@ -387,7 +387,7 @@ export default function ProjectRoom({ route, repos }) {
           </header>
 
           {list.map((p) => (
-            <RoomProject key={p.id} project={p} live={repos.byName[p.repo.toLowerCase()]} />
+            <RoomProject key={p.id} project={p} live={liveRepo(p, repos)} />
           ))}
 
           <footer className="room-footer">

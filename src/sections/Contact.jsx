@@ -48,19 +48,19 @@ export default function Contact() {
         <div className="contact-card mt-20 md:mt-28">
           <p className="flex items-center gap-2.5 text-[14px] text-ash">
             <span className="pulse-dot" aria-hidden="true" />
-            {a.short}, {a.dates}
+            {a.short} · {a.dates}
           </p>
           <h2 id="contact-title" className="display-contact mt-8">
-            <span className="block">Have an interesting project in mind?</span>
+            <span className="block">Hiring for AI, ML or data?</span>
             <span className="block text-ash">Let's build something intelligent together.</span>
           </h2>
           <p className="mt-8 max-w-[56ch] text-[17px] leading-[1.7] text-ash md:text-[18px]">
-            I'm looking for co-op roles in {a.roles}. {a.where.charAt(0).toUpperCase() + a.where.slice(1)}. The best way to
-            reach me is email.
+            I'm looking for a full-time, entry-level role in {a.roles}. I'm {a.where}. The best way to reach me is
+            email.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Button href={`mailto:${profile.email}?subject=${encodeURIComponent('Co-op opportunity')}`} icon="mail">
+            <Button href={`mailto:${profile.email}?subject=${encodeURIComponent('Job opportunity')}`} icon="mail">
               Email me
             </Button>
             <Button variant="secondary" icon={copied ? 'check' : 'copy'} onClick={copy} aria-live="polite">

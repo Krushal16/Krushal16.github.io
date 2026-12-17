@@ -69,8 +69,8 @@ export default function Hero() {
             </p>
 
             <p className="mt-7 max-w-[34rem] text-[17px] leading-[1.65] text-ash sm:text-[18px] reveal-up" style={{ '--d': 3 }}>
-              AI/ML postgraduate student at Lambton College in Ottawa. I take projects end to end, from raw data to
-              evaluated models to a demo people can actually use.
+              Entry-level AI/ML developer in Ottawa, with postgraduate AI/ML studies at Lambton College and a year as an
+              AI/ML intern. I take projects end to end, from raw data to evaluated models to apps and agents people can use.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3 reveal-up" style={{ '--d': 4 }}>
@@ -97,11 +97,11 @@ export default function Hero() {
         <div className="hero-strip reveal-up" style={{ '--d': 6 }}>
           <p className="flex items-center gap-2.5">
             <span className="pulse-dot" aria-hidden="true" />
-            Available for a Winter 2027 co-op
+            Open to full-time AI/ML roles, available now
           </p>
           <p className="hidden items-center gap-2 md:flex">
             <Icon name="pin" size={15} />
-            Based in Ottawa, open to remote and hybrid roles
+            Based in Ottawa, open to roles across Canada
           </p>
           <a href="#about" className="group hidden items-center gap-2 transition-colors hover:text-fog sm:flex">
             Scroll to explore

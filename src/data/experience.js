@@ -1,14 +1,14 @@
 // Timeline, newest first ("Let's go back in time").
 export const timeline = [
   {
-    id: 'coop',
+    id: 'next',
     year: '2027',
-    range: 'January to April 2027',
+    range: 'Available now',
     kind: 'Next',
-    title: 'Co-op in machine learning, NLP/LLMs or data science',
+    title: 'A full-time role in AI/ML, data science or Python development',
     org: 'Your team?',
     body: [
-      "January to April 2027 is my program's co-op term. I'm looking for a role in Ottawa, Toronto, or remote/hybrid anywhere in Canada.",
+      "I'm looking for an entry-level, full-time position. I'm based in Ottawa and open to on-site, hybrid or remote roles across Canada.",
     ],
     cta: true,
   },
@@ -17,13 +17,13 @@ export const timeline = [
     year: '2025',
     range: 'September 2025 to May 2027',
     kind: 'Education',
-    title: 'Post Graduation Diploma, Artificial Intelligence & Machine Learning (Co-op)',
+    title: 'Post Graduation Diploma, Artificial Intelligence & Machine Learning',
     org: 'Lambton College, Ontario',
     body: [
-      'Course and capstone projects across LLMs, NLP, machine learning and data. Currently studying neural networks and deep learning, and cloud computing.',
-      'Leading the NLP work (sentiment and aspect-level analysis) on LocalPulse, a team social-listening dashboard for Ottawa businesses.',
+      'Completed course and capstone projects across LLMs and AI agents, NLP, neural networks and deep learning, machine learning, MLOps, cloud computing, databases and BI.',
+      'Led the NLP work (sentiment and aspect-level analysis) on LocalPulse, a team social-listening dashboard for Ottawa businesses. Coursework also covered social media analytics, software tools and emerging technologies, and ethical practice in AI.',
     ],
-    projects: ['covid-rag', 'news-classifier', 'jobshield', 'uber-lyft', 'retail-powerbi', 'airport-db'],
+    projects: ['sentinel', 'jobshield', 'makemore', 'airbnb-mlflow', 'maplefreight', 'covid-rag', 'news-classifier', 'uber-lyft', 'retail-powerbi', 'airport-db'],
   },
   {
     id: 'exosoft',
@@ -56,5 +56,5 @@ export const journey = [
   { years: '2021–2024', title: 'Bachelor of Computer Applications', place: 'Bhagwan Mahavir University' },
   { years: '2024–2025', title: 'AI/ML internship', place: 'Exosoft IT Solutions' },
   { years: '2025–2027', title: 'AI/ML postgraduate studies', place: 'Lambton College' },
-  { years: 'Winter 2027', title: 'Co-op', place: 'Your team?', open: true },
+  { years: 'Now', title: 'Full-time AI/ML role', place: 'Your team?', open: true },
 ]

@@ -5,7 +5,7 @@ export const profile = {
   name: 'Krushal Sardhara',
   firstName: 'Krushal',
   lastName: 'Sardhara',
-  headline: 'AI/ML postgraduate student at Lambton College',
+  headline: 'AI/ML developer, Lambton College AI/ML postgraduate',
   tagline: 'Building intelligent solutions through AI & machine learning.',
   location: 'Ottawa, Ontario, Canada',
   city: 'Ottawa',
@@ -24,14 +24,14 @@ export const profile = {
   photo: 'profile.jpg',
 
   availability: {
-    short: 'Open to a Winter 2027 co-op',
-    dates: 'January to April 2027',
-    roles: 'machine learning, NLP/LLMs and data science',
-    where: 'Ottawa, Toronto, or remote/hybrid across Canada',
+    short: 'Open to full-time roles',
+    dates: 'Available now',
+    roles: 'machine learning, AI and LLM engineering, data science and Python development',
+    where: 'based in Ottawa and open to on-site, hybrid or remote roles across Canada',
   },
 
   // Rotating words in the hero ("I build intelligent solutions with …")
-  focus: ['machine learning', 'NLP & LLMs', 'generative AI', 'data science'],
+  focus: ['machine learning', 'LLMs & AI agents', 'NLP', 'data science'],
 }
 
 // Resolve a file in /public against Vite's base path (works on GitHub Pages sub-paths).

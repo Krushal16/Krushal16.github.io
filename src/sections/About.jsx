@@ -3,20 +3,20 @@ import { useScrollProgressVar } from '../hooks/motion.js'
 import { Section } from '../components/ui.jsx'
 
 const STATEMENT =
-  "I study artificial intelligence and machine learning at Lambton College in Ottawa. Before that, I spent a year as an AI/ML intern in Surat, India, cleaning data and testing regression and classification models. Now I build projects end to end, and I judge models by more than their accuracy."
+  "I'm an AI/ML developer in Ottawa. I've completed the course and capstone projects of Lambton College's postgraduate AI/ML program, and before that I spent a year as an AI/ML intern in Surat, India, cleaning data and testing regression and classification models. I build projects end to end, and I judge models by more than their accuracy."
 
 const PRINCIPLES = [
   {
     title: 'End to end',
-    body: 'Data cleaning, modelling, evaluation, then something people can use. The news classifier runs as a live Streamlit app; the RAG assistant answers with citations.',
+    body: 'Data cleaning, modelling, evaluation, then something people can use. JobShield and the news classifier run as live Streamlit apps; the Sentinel agent drafts alerts that a person approves.',
   },
   {
     title: 'Evaluation beyond accuracy',
-    body: 'F1, PR-AUC, cross-validation and error analysis. In the news classifier, error analysis traced 43% of mistakes to one confusable pair: Business and Sci/Tech.',
+    body: 'F1, PR-AUC, cross-validation, thresholds tied to real costs, and error analysis. JobShield was also tested on 2026 scams to see how far it drifts from its 2014 training data.',
   },
   {
-    title: 'Language and LLMs',
-    body: 'Most of my recent work is NLP: retrieval with page-level citations, text classification, and now aspect-level sentiment for LocalPulse, a team dashboard where I lead the NLP.',
+    title: 'LLMs and agents',
+    body: 'Most of my recent work is with language models: a tool-using agent with RAG over official guides, retrieval with page-level citations, and language models built from scratch in PyTorch.',
   },
 ]
 

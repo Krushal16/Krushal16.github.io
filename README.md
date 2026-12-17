@@ -1,8 +1,8 @@
 # Krushal Sardhara · Portfolio
 
-Personal portfolio of **Krushal Sardhara**, AI/ML postgraduate student at Lambton College (Ottawa), open to a Winter 2027 co-op in machine learning, NLP/LLMs and data science.
+Personal portfolio of **Krushal Sardhara**, an entry-level AI/ML developer in Ottawa (postgraduate AI/ML studies at Lambton College), open to full-time roles in machine learning, AI and LLM engineering, data science and Python development.
 
-**Live site:** https://krushal16.github.io/ (after the first deploy)
+**Live site:** https://krushal16.github.io/
 
 Built with React 19, Vite and Tailwind CSS v4. No UI or animation libraries: motion is CSS plus a few small hooks, icons are inline SVG, and the font (DM Sans) is self-hosted, so the page makes no third-party requests except an optional call to the public GitHub API.
 
@@ -13,7 +13,7 @@ Built with React 19, Vite and Tailwind CSS v4. No UI or animation libraries: mot
 | Hero | Name, a flip-card that pages through focus areas, availability card, resume and social links. A slow field of points in four clusters sits behind it, coloured like the four project doors. |
 | About | A statement that brightens word by word as you scroll, and three working principles. |
 | Experience & education | "Let's go back in time": a sticky year that rolls from 2027 back to 2021 as you scroll the timeline. |
-| Projects | Four doors (LLMs & RAG, NLP, Machine learning, Data & BI). Hovering opens a door; clicking zooms through it into a project "room". Below the doors, a full project list with hover previews. |
+| Projects | Four doors (LLMs & agents, NLP & deep learning, Machine learning, Data & BI). Hovering opens a door; clicking zooms through it into a project "room". Below the doors, a full project list with hover previews. |
 | Project rooms | Full-screen pages at `#/work/<room>` with each project's summary, metrics, highlights, your part in team projects, stack, GitHub/demo/report links, a data preview drawn from the README's numbers, and real images from the repository. Back button, Escape and "Next door" all work. |
 | Skills | Pick a skill to see which projects used it. |
 | Contact | "The road so far" timeline, then email, copy-email, resume, LinkedIn and GitHub. |
@@ -62,11 +62,11 @@ All text lives in `src/data/`, so you rarely need to touch components:
 | File | Contents |
 | --- | --- |
 | `profile.js` | Name, links, email, location, availability, resume and photo paths, hero words |
-| `projects.js` | The four rooms (doors) and six projects: summaries, metrics, highlights, your part, stack, links, repository images |
+| `projects.js` | The four rooms (doors) and ten projects: summaries, metrics, highlights, your part, stack, links, repository images |
 | `experience.js` | The "back in time" timeline and the "road so far" strip |
 | `skills.js` | Skill groups, and which projects or experience each skill links to |
 
-To add a project, add an entry to `projects` in `projects.js` and list its `id` in one of the `rooms`. The `visual` field picks one of the drawn previews in `src/components/ProjectVisual.jsx` (`rag`, `f1`, `pipeline`, `r2`, `kpis`, `schema`); add a new one there if needed. `shots` takes image URLs from your repositories (raw.githubusercontent.com links); broken images are hidden automatically.
+To add a project, add an entry to `projects` in `projects.js` and list its `id` in one of the `rooms`. The `visual` field picks one of the drawn previews in `src/components/ProjectVisual.jsx` (`rag`, `agent`, `f1`, `pipeline`, `loss`, `r2`, `mlflow`, `alerts`, `kpis`, `schema`); add a new one there if needed. `shots` takes image URLs from your repositories (raw.githubusercontent.com links); broken images are hidden automatically. `codeUrl` overrides the code link, for a team repository under another account or a project in a subfolder.
 
 ## GitHub integration
 

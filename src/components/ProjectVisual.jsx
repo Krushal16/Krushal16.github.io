@@ -94,8 +94,8 @@ function Rag() {
   )
 }
 
-function Bars({ rows, max = 1, ticks = [0, 0.25, 0.5, 0.75, 1], x0 = 170, x1 = 560, y0 = 132, gap = 52, fmt = (v) => v.toFixed(3) }) {
-  const scale = (v) => x0 + ((x1 - x0) * v) / max
+function Bars({ rows, min = 0, max = 1, ticks = [0, 0.25, 0.5, 0.75, 1], x0 = 170, x1 = 560, y0 = 132, gap = 52, fmt = (v) => v.toFixed(3) }) {
+  const scale = (v) => x0 + ((x1 - x0) * (v - min)) / (max - min)
   return (
     <g>
       {ticks.map((t) => (
@@ -225,24 +225,24 @@ function Kpis() {
 
 function Pipeline() {
   const steps = [
-    ['Data', 'EMSCAD, 17,880 postings'],
+    ['Data', 'EMSCAD, 17,880 postings + 28 from 2025–2026'],
     ['Preprocessing', 'cleaning, red-flag features'],
     ['Baseline', 'TF-IDF + Logistic Regression'],
-    ['Classical', 'XGBoost, class weights / SMOTE'],
+    ['Classical', 'XGBoost, tuned on PR-AUC'],
     ['Transformer', 'fine-tuned DistilBERT'],
     ['Explain', 'SHAP and LIME'],
-    ['App', 'Streamlit on Hugging Face Spaces'],
+    ['App', 'Streamlit, three pages, deployed'],
   ]
   return (
     <>
-      <Header left="JobShield / research plan" right="In progress" />
+      <Header left="JobShield / final results" right="Deployed" />
       <line x1="44" x2="44" y1="76" y2="340" stroke="rgba(255,255,255,0.12)" />
       {steps.map(([t, s], i) => {
         const y = 78 + i * 44
         return (
           <g key={t}>
-            <circle cx="44" cy={y} r="9" fill="#16171C" stroke={i < 2 ? 'var(--accent)' : 'rgba(255,255,255,0.3)'} />
-            <text x="44" y={y + 4} fontSize="10" fill={i < 2 ? 'var(--accent)' : '#9496A1'} textAnchor="middle" style={T}>
+            <circle cx="44" cy={y} r="9" fill="#16171C" stroke="var(--accent)" />
+            <text x="44" y={y + 4} fontSize="10" fill="var(--accent)" textAnchor="middle" style={T}>
               {i + 1}
             </text>
             <text x="70" y={y + 5} fontSize="14" fontWeight="600" fill="#EDEDEA" style={T}>
@@ -255,7 +255,151 @@ function Pipeline() {
         )
       })}
       <text x="24" y="384" fontSize="11.5" fill="#5F616B" style={T}>
-        Metrics: precision, recall, F1 and PR-AUC on the fraud class
+        Deployed model: 91 of 107 test scams caught, PR-AUC 0.890
+      </text>
+    </>
+  )
+}
+
+function Agent() {
+  const id = 'v' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const tools = ['predict_fire_growth', 'predict_flood', 'search_guides', 'river levels, alerts', 'draft_alert']
+  return (
+    <>
+      <Defs id={id} />
+      <Header left="sentinel_canada / backend/app/agent" right="LangGraph + Claude" />
+      <text x="24" y="82" fontSize="13" fill="var(--accent)" style={{ ...T, fontWeight: 500 }}>
+        "Will the Ottawa River at Britannia flood in the next 48 hours?"
+      </text>
+      <Box x={24} y={104} w={176} h={58} title="Commander agent" sub="prompt v3, max 10 steps" tone="accent" />
+      <Arrow id={id} d="M200 133h26" accent />
+      {tools.map((t, i) => (
+        <g key={t}>
+          <rect x={232} y={98 + i * 26} width="176" height="20" rx="5" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" />
+          <text x={242} y={112 + i * 26} fontSize="11.5" fill="#EDEDEA" style={{ ...T, fontFamily: 'ui-monospace, monospace' }}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="232" y="242" fontSize="11" fill="#5F616B" style={T}>
+        5 of 10 tools shown
+      </text>
+      <Arrow id={id} d="M408 133h22" />
+      <Box x={436} y={104} w={180} h={58} title="Pending plan" sub="saved, not sent" tone="dim" />
+      <Arrow id={id} d="M526 162v22" accent />
+      <Box x={436} y={188} w={180} h={54} title="Human approves" sub="then Slack + email" tone="accent" />
+      <text x="24" y="282" fontSize="13" fill="#EDEDEA" fontWeight="600" style={T}>
+        Correct answers on 18 test questions
+      </text>
+      <Bars
+        x0={120}
+        x1={540}
+        y0={312}
+        gap={24}
+        max={18}
+        ticks={[]}
+        fmt={(v) => `${v}/18`}
+        rows={[
+          { label: 'Prompt v1', value: 14 },
+          { label: 'Prompt v2', value: 16 },
+          { label: 'Prompt v3', value: 18, hi: true },
+        ]}
+      />
+    </>
+  )
+}
+
+function Loss() {
+  return (
+    <>
+      <Header left="makemore-reimplementation / results" right="dev loss, lower is better" />
+      <text x="24" y="92" fontSize="30" fontWeight="600" fill="#EDEDEA" style={{ ...T, letterSpacing: '-0.03em' }}>
+        2.089
+      </text>
+      <text x="118" y="92" fontSize="13" fill="#9496A1" style={T}>
+        test loss, BatchNorm MLP with 8 characters of context
+      </text>
+      <Bars
+        y0={136}
+        gap={44}
+        min={2}
+        max={2.5}
+        ticks={[2, 2.1, 2.2, 2.3, 2.4, 2.5]}
+        fmt={(v) => v.toFixed(3)}
+        rows={[
+          { label: 'Bigram', value: 2.453 },
+          { label: 'MLP', value: 2.253 },
+          { label: 'MLP + Kaiming', value: 2.135 },
+          { label: 'MLP + BatchNorm', value: 2.151 },
+          { label: 'Context 8', value: 2.091, hi: true },
+        ]}
+      />
+      <text x="24" y="384" fontSize="11.5" fill="#5F616B" style={T}>
+        PyTorch, 32,033 names, 14 runs tracked in MLflow
+      </text>
+    </>
+  )
+}
+
+function Mlflow() {
+  return (
+    <>
+      <Header left="airbnb-price-prediction-mlflow-aws / outputs" right="R² on the test set" />
+      <text x="24" y="92" fontSize="30" fontWeight="600" fill="#EDEDEA" style={{ ...T, letterSpacing: '-0.03em' }}>
+        0.705
+      </text>
+      <text x="118" y="92" fontSize="13" fill="#9496A1" style={T}>
+        Gradient Boosting, RMSE $109.69, MAE $53.55
+      </text>
+      <Bars
+        y0={136}
+        gap={44}
+        fmt={(v) => v.toFixed(3)}
+        rows={[
+          { label: 'Gradient Boosting', value: 0.705, hi: true },
+          { label: 'Random Forest', value: 0.684 },
+          { label: 'Extra Trees', value: 0.67 },
+          { label: 'Ridge', value: 0.592 },
+          { label: 'Linear Regression', value: 0.591 },
+        ]}
+      />
+      <text x="24" y="384" fontSize="11.5" fill="#5F616B" style={T}>
+        Data from AWS S3, best model registered as AirbnbPriceModel @champion
+      </text>
+    </>
+  )
+}
+
+function Alerts() {
+  return (
+    <>
+      <Header left="maplefreight-delay-prediction / test set" right="1,200 shipments, 247 late" />
+      <text x="24" y="92" fontSize="30" fontWeight="600" fill="#EDEDEA" style={{ ...T, letterSpacing: '-0.03em' }}>
+        2×
+      </text>
+      <text x="72" y="92" fontSize="13" fill="#9496A1" style={T}>
+        more late shipments caught than the baseline, at threshold 0.55
+      </text>
+      <Bars
+        y0={146}
+        gap={52}
+        max={247}
+        ticks={[0, 50, 100, 150, 200, 247]}
+        fmt={(v) => `${v}`}
+        rows={[
+          { label: 'Baseline LR', value: 87 },
+          { label: 'Final model', value: 174, hi: true },
+        ]}
+      />
+      <rect x="24" y="270" width="592" height="70" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" />
+      <text x="40" y="298" fontSize="13" fontWeight="600" fill="#EDEDEA" style={T}>
+        #dispatch-alerts
+      </text>
+      <text x="40" y="321" fontSize="12" fill="#9496A1" style={T}>
+        Late-delivery alert: top shipments to check, reasons, critical if score is 0.85 or more
+      </text>
+      <text x="24" y="384" fontSize="11.5" fill="#5F616B" style={T}>
+        Balanced logistic regression, chosen over random forest and gradient boosting
       </text>
     </>
   )
@@ -327,7 +471,7 @@ function Schema() {
   )
 }
 
-const VISUALS = { rag: Rag, f1: F1, r2: R2, kpis: Kpis, pipeline: Pipeline, schema: Schema }
+const VISUALS = { rag: Rag, f1: F1, r2: R2, kpis: Kpis, pipeline: Pipeline, schema: Schema, agent: Agent, loss: Loss, mlflow: Mlflow, alerts: Alerts }
 
 export default function ProjectVisual({ project, className = '' }) {
   const V = VISUALS[project.visual]

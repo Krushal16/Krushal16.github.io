@@ -1,33 +1,39 @@
-// Every fact and number below comes from the project's README on GitHub.
+// Every fact and number below comes from the project's README or results files on GitHub.
 // To add a project: add an entry to `projects`, then list its id in a room.
+// `repo` is the repository name under github.com/Krushal16 (used for live GitHub details);
+// `codeUrl` overrides the "View code" link (another owner's repo, or a subfolder).
 
 const GH = 'https://github.com/Krushal16'
 const RAW = 'https://raw.githubusercontent.com/Krushal16'
+const SENTINEL = 'https://github.com/gouthamrp576-stack/sentinel_canada'
+const SENTINEL_RAW = 'https://raw.githubusercontent.com/gouthamrp576-stack/sentinel_canada/main'
+const STE = `${GH}/Software-Tools-and-Emerging/tree/main`
+const STE_RAW = `${RAW}/Software-Tools-and-Emerging/main`
 
 export const rooms = [
   {
     id: 'llms',
-    plate: 'LLMs & RAG',
-    title: 'Large language models & retrieval',
-    blurb: 'Grounding LLM answers in documents, and knowing when not to answer from them.',
+    plate: 'LLMs & agents',
+    title: 'LLMs, agents & retrieval',
+    blurb: 'Giving language models tools and documents to work from, and knowing when they should not answer.',
     color: 'indigo',
-    projects: ['covid-rag'],
+    projects: ['sentinel', 'covid-rag'],
   },
   {
     id: 'nlp',
-    plate: 'NLP',
-    title: 'Natural language processing',
-    blurb: 'Turning raw text into decisions: what a story is about, and whether a job posting is a scam.',
+    plate: 'NLP & deep learning',
+    title: 'NLP & deep learning',
+    blurb: 'Turning text into decisions, and building language models from scratch to understand how they learn.',
     color: 'plum',
-    projects: ['news-classifier', 'jobshield'],
+    projects: ['jobshield', 'news-classifier', 'makemore'],
   },
   {
     id: 'ml',
     plate: 'Machine learning',
-    title: 'Machine learning',
-    blurb: 'Cleaning, feature engineering, tuning and validation on large tabular data.',
+    title: 'Machine learning & MLOps',
+    blurb: 'Cleaning, feature engineering, tuning and validation, then tracking, registering and acting on the results.',
     color: 'teal',
-    projects: ['uber-lyft'],
+    projects: ['airbnb-mlflow', 'maplefreight', 'uber-lyft'],
   },
   {
     id: 'data',
@@ -40,6 +46,40 @@ export const rooms = [
 ]
 
 export const projects = [
+  {
+    id: 'sentinel',
+    room: 'llms',
+    title: 'Sentinel Canada',
+    subtitle: 'AI early warning for wildfires and floods',
+    date: 'December 2026',
+    team: 'Team of 5, course capstone',
+    summary:
+      'Decision support for fire duty officers and emergency managers. It predicts which new wildfires will grow past 200 ha and which rivers may flood within 48 hours, then an AI agent drafts an action plan from official guides, and a person approves it before any alert goes out.',
+    highlights: [
+      'Commander agent: a LangGraph loop on Claude with 10 tools, including the wildfire and flood models, live hotspots, river levels, weather warnings, communities at risk, guide search and alert drafting',
+      'RAG over 9 Government of Canada and PreparedBC emergency guides (106 passages) with Voyage AI embeddings in pgvector; when nothing relevant is found, the agent says so instead of guessing',
+      'Three prompt versions scored on the same 18 test questions: 14, then 16, then 18 of 18 correct, with the expected tool called every time',
+      '48-hour flood model (XGBoost) on 6 Water Survey of Canada stations: recall 0.818 and PR-AUC 0.389 on 2021–2024, against 0.135 for a "close to flood level" baseline',
+      'Drafted alerts are saved as pending; nothing reaches Slack or email until a person approves it',
+    ],
+    metrics: [
+      { value: '18/18', label: 'agent test questions (prompt v3)' },
+      { value: '10', label: 'tools the agent can call' },
+      { value: '0.818', label: 'flood-model recall, 48 h ahead' },
+    ],
+    myPart:
+      'The Commander agent and its 10 tools, prompts v1 to v3 and their evaluation, RAG over the official guides, the 48-hour flood model and the agent tests.',
+    keyMetric: '18/18 agent eval',
+    stack: ['Python', 'LangGraph', 'Claude API', 'RAG', 'Voyage AI', 'pgvector', 'XGBoost', 'FastAPI', 'React'],
+    repo: 'sentinel_canada',
+    codeUrl: SENTINEL,
+    links: [],
+    shots: [
+      { src: `${SENTINEL_RAW}/docs/screenshot.png`, alt: 'Ask Sentinel: the agent answers with its confidence, the tools it called and why' },
+      { src: `${SENTINEL_RAW}/docs/live-map.png`, alt: 'Live map with real Environment Canada weather warnings, coloured by risk' },
+    ],
+    visual: 'agent',
+  },
   {
     id: 'covid-rag',
     room: 'llms',
@@ -66,6 +106,35 @@ export const projects = [
     links: [{ kind: 'report', label: 'Read the report', href: `${GH}/covid19-rag-assistant/blob/main/docs/covid_rag_report.pdf` }],
     shots: [],
     visual: 'rag',
+  },
+  {
+    id: 'jobshield',
+    room: 'nlp',
+    title: 'JobShield',
+    subtitle: 'Explainable fake job posting detection',
+    date: 'September to December 2026',
+    team: 'Team of 4, AI/ML capstone',
+    summary:
+      'Reads a job posting, predicts whether it is real or fraudulent, gives a risk score and shows the warning signs behind the decision. Trained on EMSCAD, then tested on 28 recent postings the team labelled, to measure how far scams have changed since the data was collected.',
+    highlights: [
+      'Compared TF-IDF + Logistic Regression, XGBoost with engineered red-flag features, and a fine-tuned DistilBERT; models and thresholds were chosen on validation and scored once on the test set',
+      'The deployed model (red flags + XGBoost) catches 91 of 107 test scams (recall 0.85, F1 0.816, PR-AUC 0.890) with 25 false alarms among 2,272 real postings',
+      'On recent 2025–2026 scams it held up best: 7 of 10 caught, against 5 for DistilBERT and 1 for Logistic Regression',
+      'Live Streamlit app with three pages: Check a Posting (risk score with SHAP reasons), a Live Feed that scores new r/forhire posts, and Model Insights',
+    ],
+    metrics: [
+      { value: '0.85', label: 'recall on test-set scams' },
+      { value: '0.890', label: 'PR-AUC, deployed model' },
+      { value: '7 of 10', label: 'recent 2026 scams caught' },
+    ],
+    myPart: 'Coordination, repository setup, the live-data pipeline, the Streamlit app and deployment.',
+    keyMetric: 'Recall 0.85',
+    stack: ['Python', 'scikit-learn', 'XGBoost', 'DistilBERT', 'SHAP', 'LIME', 'Streamlit', 'pytest'],
+    repo: 'JobShield',
+    demo: 'https://jobshield-le49gzqwc393qo6yl6l6sn.streamlit.app/',
+    links: [],
+    shots: [],
+    visual: 'pipeline',
   },
   {
     id: 'news-classifier',
@@ -99,33 +168,98 @@ export const projects = [
     visual: 'f1',
   },
   {
-    id: 'jobshield',
+    id: 'makemore',
     room: 'nlp',
-    title: 'JobShield',
-    subtitle: 'Explainable fake job posting detection',
-    date: 'Fall 2026',
-    team: 'Team of 4, AI/ML capstone',
-    status: 'In progress',
+    title: 'Language Models from Scratch',
+    subtitle: "Karpathy's makemore, re-built in PyTorch",
+    date: 'November to December 2026',
+    team: 'Team of 4, course project',
     summary:
-      'Reads a job posting, predicts whether it is real or fraudulent, gives a risk score and highlights the words and warning signs behind the decision. Built on EMSCAD, with a hand-labelled 2026 test set to measure how scams have changed.',
+      "Re-builds the first three parts of Andrej Karpathy's makemore series in PyTorch: a bigram model, an MLP with character embeddings, then a deeper MLP with Kaiming initialisation and BatchNorm. Trained on 32,033 names, with every run tracked in MLflow.",
     highlights: [
-      'Model path: a TF-IDF + Logistic Regression baseline, XGBoost with engineered red-flag features, then a fine-tuned DistilBERT',
-      'Explanations with SHAP (XGBoost) and LIME (DistilBERT) so non-technical users can see why a posting was flagged',
-      'Judged on precision, recall, F1 and PR-AUC for the fraud class, because predicting "real" for everything is already about 95% accurate',
-      'Streamlit app with posting checks, a live feed and model insights, planned for Hugging Face Spaces',
+      'Bigram model built two ways: by counting, and as a one-layer neural network trained with gradient descent (dev loss 2.453)',
+      'MLP with embeddings, a learning-rate search and a hyperparameter sweep brought dev loss to 2.253; fixing the initialisation alone took it to 2.135',
+      'Longer context (3, 5 and 8 characters) gave the best model: dev loss 2.091 and test loss 2.089',
+      '14 MLflow runs with parameters, loss curves and samples; every model saved as weights (.pt) plus a readable JSON model card',
     ],
     metrics: [
-      { value: '17,880', label: 'postings in EMSCAD' },
-      { value: '4.8%', label: 'of them fraudulent' },
-      { value: '~200', label: '2026 postings for drift testing' },
+      { value: '2.089', label: 'test loss, best model' },
+      { value: '15%', label: 'lower dev loss than the bigram' },
+      { value: '14', label: 'MLflow runs tracked' },
     ],
-    myPart: 'Coordination, repository setup, the live-data pipeline, the Streamlit app and deployment.',
-    keyMetric: 'In progress',
-    stack: ['Python', 'scikit-learn', 'XGBoost', 'DistilBERT', 'SHAP', 'LIME', 'Streamlit'],
-    repo: 'JobShield',
+    myPart: 'Repository setup, the shared helper module (data splits, MLflow setup, saving weights, sampling) and Part 1, the bigram model.',
+    keyMetric: 'Test loss 2.089',
+    stack: ['Python', 'PyTorch', 'MLflow', 'Jupyter'],
+    repo: 'makemore-reimplementation',
+    links: [{ kind: 'report', label: 'Read the report', href: `${GH}/makemore-reimplementation/blob/main/docs/makemore_Project_Report.pdf` }],
+    shots: [
+      { src: `${RAW}/makemore-reimplementation/main/results/04_context_length.png`, alt: 'Training curves and dev loss for context lengths 3, 5 and 8' },
+      { src: `${RAW}/makemore-reimplementation/main/results/02_mlp_loss.png`, alt: 'Training loss of the Part 2 MLP' },
+      { src: `${RAW}/makemore-reimplementation/main/results/01_bigram_counts.png`, alt: 'Bigram count matrix of the 27 characters' },
+    ],
+    visual: 'loss',
+  },
+  {
+    id: 'airbnb-mlflow',
+    room: 'ml',
+    title: 'Airbnb Price Prediction',
+    subtitle: 'MLflow tracking and registry, data on AWS S3',
+    date: 'November 2026',
+    team: 'Individual project',
+    summary:
+      'Predicts the nightly price of Toronto Airbnb listings. The raw data is loaded from AWS S3 with boto3 and prepared in a scikit-learn pipeline; five regression models are compared, every run is tracked in MLflow, and the best model is registered in the MLflow Model Registry.',
+    highlights: [
+      'Cleaned 22,050 raw listings with 90 columns: prices stored as text, 24% of rows with no price, empty host columns dropped automatically, and outlier bounds taken from the training set only',
+      'One scikit-learn Pipeline (imputation, scaling, one-hot encoding and the model) trained on log(price) for Linear, Ridge, Random Forest, Gradient Boosting and Extra Trees',
+      'Gradient Boosting was best: RMSE $109.69, MAE $53.55 and R² 0.705, about 15% lower RMSE than Ridge, with the smallest train–test gap',
+      'Registered as AirbnbPriceModel with the @champion alias; parameters, metrics, plots and the model are logged for every run',
+    ],
+    metrics: [
+      { value: '0.705', label: 'R² on the test set' },
+      { value: '$53.55', label: 'mean absolute error' },
+      { value: '5', label: 'models compared in MLflow' },
+    ],
+    keyMetric: 'R² 0.705',
+    stack: ['Python', 'scikit-learn', 'MLflow', 'AWS S3', 'boto3', 'pandas'],
+    repo: 'Software-Tools-and-Emerging',
+    codeUrl: `${STE}/airbnb-price-prediction-mlflow-aws`,
     links: [],
-    shots: [],
-    visual: 'pipeline',
+    shots: [
+      { src: `${STE_RAW}/airbnb-price-prediction-mlflow-aws/outputs/figures/12_model_comparison.png`, alt: 'Five regression models compared by MAE, RMSE and R²' },
+      { src: `${STE_RAW}/airbnb-price-prediction-mlflow-aws/screenshots/04_mlflow_compare_runs.png`, alt: 'MLflow comparing the experiment runs' },
+      { src: `${STE_RAW}/airbnb-price-prediction-mlflow-aws/screenshots/08_mlflow_model_registry.png`, alt: 'AirbnbPriceModel in the MLflow Model Registry' },
+    ],
+    visual: 'mlflow',
+  },
+  {
+    id: 'maplefreight',
+    room: 'ml',
+    title: 'Delivery Delay Prediction',
+    subtitle: 'Classification with automatic Slack alerts',
+    date: 'October 2026',
+    team: 'Individual project',
+    summary:
+      'Flags shipments that are likely to miss their delivery window, using only what is known when the truck leaves, and posts the riskiest ones to a Slack channel so dispatch can re-route or warn the customer in time.',
+    highlights: [
+      'Fixed a raw export of 6,035 shipments: inconsistent labels, 35 duplicates, weights recorded in grams, missing values, and a column that leaked the answer',
+      'Balanced logistic regression on selected features beat random forest and gradient boosting in 5-fold cross-validation (ROC-AUC 0.817, PR-AUC 0.571)',
+      'Alert threshold of 0.55 chosen from out-of-fold predictions with a cost model and a precision floor; on the test set it catches 174 of 247 late shipments, twice the baseline',
+      'Posts the alert through a Slack incoming webhook: the top shipments to check, the reason for each, and a critical flag for scores of 0.85 or more',
+    ],
+    metrics: [
+      { value: '2×', label: 'late shipments caught vs. baseline' },
+      { value: '174', label: 'of 247 late test shipments caught' },
+      { value: '0.838', label: 'ROC-AUC on the test set' },
+    ],
+    keyMetric: '2× more caught',
+    stack: ['Python', 'scikit-learn', 'pandas', 'Slack webhooks', 'Jupyter'],
+    repo: 'Software-Tools-and-Emerging',
+    codeUrl: `${STE}/maplefreight-delay-prediction`,
+    links: [],
+    shots: [
+      { src: `${STE_RAW}/maplefreight-delay-prediction/screenshots/slack_alert.png`, alt: 'The late-delivery alert as it appeared in the #dispatch-alerts Slack channel' },
+    ],
+    visual: 'alerts',
   },
   {
     id: 'uber-lyft',
@@ -228,3 +362,10 @@ export const projects = [
 export const projectById = Object.fromEntries(projects.map((p) => [p.id, p]))
 export const roomById = Object.fromEntries(rooms.map((r) => [r.id, r]))
 export const repoUrl = (repo) => `${GH}/${repo}`
+export const codeUrl = (p) => p.codeUrl ?? repoUrl(p.repo)
+
+// Live GitHub details only apply to repositories owned by Krushal16.
+export const liveRepo = (p, repos) => (p.codeUrl?.startsWith(SENTINEL) ? undefined : repos.byName[p.repo.toLowerCase()])
+
+const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+export const countWord = (n) => WORDS[n] ?? String(n)

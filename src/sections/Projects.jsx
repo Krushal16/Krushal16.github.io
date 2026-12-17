@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { rooms, projects, projectById, roomById, repoUrl } from '../data/projects.js'
+import { rooms, projects, projectById, roomById, codeUrl, liveRepo, countWord } from '../data/projects.js'
 import { profile } from '../data/profile.js'
 import { timeAgo } from '../hooks/useGithubRepos.js'
 import { useMediaQuery, prefersReducedMotion } from '../hooks/motion.js'
@@ -178,7 +178,7 @@ function ProjectIndex({ onOpenProject, repos }) {
       <ul>
         {projects.map((p) => {
           const room = roomById[p.room]
-          const live = repos.byName[p.repo.toLowerCase()]
+          const live = liveRepo(p, repos)
           return (
             <li key={p.id} className={`index-row door--${room.color}`} onMouseEnter={() => setHover(p.id)}>
               <div className="col-span-2 min-w-0 md:col-span-5">
@@ -204,7 +204,7 @@ function ProjectIndex({ onOpenProject, repos }) {
               </p>
               <div className="relative z-10 flex items-center justify-end gap-1 md:col-span-3 lg:col-span-1">
                 <a
-                  href={repoUrl(p.repo)}
+                  href={codeUrl(p)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${p.title} on GitHub`}
@@ -239,7 +239,9 @@ export default function Projects({ onOpenRoom, onOpenProject, repos }) {
   return (
     <Section id="projects" label="Projects" className="py-24 md:py-36">
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <p className="display-lg lg:col-span-7">Six projects behind four doors.</p>
+        <p className="display-lg lg:col-span-7">
+          {countWord(projects.length)} projects behind {countWord(rooms.length).toLowerCase()} doors.
+        </p>
         <p className="max-w-[40ch] text-[17px] leading-[1.65] text-ash lg:col-span-4 lg:col-start-9">
           Each door is an area I've worked in. Step inside for the details and the code, or skip to the full list below.
         </p>
